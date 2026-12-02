@@ -36,7 +36,7 @@ export const modules: ModuleItem[] = [
   {
     key: 'threejs',
     title: 'Three.js',
-    description: 'WebGL 三维场景实验，包含基础场景与多物体示例。',
+    description: 'WebGL 三维场景实验，包含基础场景、多物体与可交互魔方。',
     icon: '3D',
     path: '/threejs',
     links: [
@@ -54,6 +54,20 @@ export const modules: ModuleItem[] = [
         description: '多个几何体与动画',
         component: loadPage('../views/threejs/GridScene.vue'),
       },
+      {
+        name: 'threejs-rubiks',
+        title: '魔方',
+        path: 'rubiks',
+        description: '可拖拽观察、可点击转层的 3×3 魔方',
+        component: loadPage('../views/threejs/RubiksCube.vue'),
+      },
+      {
+        name: 'threejs-glsl',
+        title: '着色器',
+        path: 'glsl',
+        description: '使用 GLSL 着色器实现的 3D 效果',
+        component: loadPage('../views/threejs/GlslScene.vue'),
+      }
     ],
   },
   {
