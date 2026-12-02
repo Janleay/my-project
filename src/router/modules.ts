@@ -1,0 +1,96 @@
+import type { RouteRecordRaw } from 'vue-router'
+
+type RouteComponentField = NonNullable<Extract<RouteRecordRaw, { component: unknown }>['component']>
+
+const pageLoaders = {
+  ...import.meta.glob('../views/threejs/*.vue'),
+  ...import.meta.glob('../views/ModulePlaceholder.vue'),
+}
+
+function loadPage(path: string): RouteComponentField {
+  const loader = pageLoaders[path]
+  if (!loader) {
+    throw new Error(`页面不存在: ${path}`)
+  }
+  return loader as unknown as RouteComponentField
+}
+
+export interface ModuleLink {
+  name: string
+  title: string
+  path: string
+  description: string
+  component: RouteComponentField
+}
+
+export interface ModuleItem {
+  key: string
+  title: string
+  description: string
+  icon: string
+  path: string
+  links: ModuleLink[]
+}
+
+export const modules: ModuleItem[] = [
+  {
+    key: 'threejs',
+    title: 'Three.js',
+    description: 'WebGL 三维场景实验，包含基础场景与多物体示例。',
+    icon: '3D',
+    path: '/threejs',
+    links: [
+      {
+        name: 'threejs-basic',
+        title: '基础场景',
+        path: 'basic',
+        description: '旋转立方体与灯光',
+        component: loadPage('../views/threejs/BasicScene.vue'),
+      },
+      {
+        name: 'threejs-grid',
+        title: '物体网格',
+        path: 'grid',
+        description: '多个几何体与动画',
+        component: loadPage('../views/threejs/GridScene.vue'),
+      },
+    ],
+  },
+  {
+    key: 'cesium',
+    title: 'Cesium',
+    description: '三维地球与地理可视化模块。',
+    icon: 'CE',
+    path: '/cesium',
+    links: [
+      {
+        name: 'cesium-overview',
+        title: '场景概览',
+        path: 'overview',
+        description: '待接入 Cesium SDK',
+        component: loadPage('../views/ModulePlaceholder.vue'),
+      },
+    ],
+  },
+  {
+    key: 'arcgis',
+    title: 'ArcGIS',
+    description: '二维地图与空间分析模块。',
+    icon: 'AG',
+    path: '/arcgis',
+    links: [
+      {
+        name: 'arcgis-overview',
+        title: '地图概览',
+        path: 'overview',
+        description: '待接入 ArcGIS SDK',
+        component: loadPage('../views/ModulePlaceholder.vue'),
+      },
+    ],
+  },
+]
+
+export function getModuleDefaultPath(module: ModuleItem): string {
+  const first = module.links[0]
+  return first ? `${module.path}/${first.path}` : module.path
+}

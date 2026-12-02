@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
+import { getModuleDefaultPath, modules } from './router/modules'
 
 const route = useRoute()
 const router = useRouter()
@@ -21,7 +22,14 @@ const goBack = () => {
 
       <nav class="app-nav" aria-label="主导航">
         <RouterLink class="ui-nav-link" to="/">首页</RouterLink>
-        <RouterLink class="ui-nav-link" to="/threejs">Three.js</RouterLink>
+        <RouterLink
+          v-for="module in modules"
+          :key="module.key"
+          class="ui-nav-link"
+          :to="getModuleDefaultPath(module)"
+        >
+          {{ module.title }}
+        </RouterLink>
         <RouterLink class="ui-nav-link" to="/about">关于</RouterLink>
         <button v-if="!isHome" class="ui-button ui-button--ghost" type="button" @click="goBack">
           ← 返回
