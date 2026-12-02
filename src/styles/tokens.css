@@ -1,0 +1,85 @@
+:root {
+  color-scheme: light dark;
+
+  /* 品牌色 */
+  --color-brand: #42b883;
+  --color-brand-hover: #369a70;
+  --color-on-brand: #ffffff;
+  --color-brand-soft: rgb(66 184 131 / 14%);
+
+  /* 语义色（浅色） */
+  --color-background: #ffffff;
+  --color-background-soft: #f8f8f8;
+  --color-background-mute: #f2f2f2;
+  --color-border: rgb(60 60 60 / 12%);
+  --color-border-hover: rgb(60 60 60 / 29%);
+  --color-heading: #2c3e50;
+  --color-text: #2c3e50;
+  --color-text-muted: rgb(60 60 60 / 68%);
+
+  /* 间距 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* 圆角 */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  /* 字号 */
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-base: 15px;
+  --font-size-lg: 17px;
+  --font-size-xl: 20px;
+
+  /* 字重 */
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* 行高 */
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.6;
+
+  /* 动效 */
+  --duration-fast: 0.18s;
+  --duration-base: 0.24s;
+  --ease-standard: ease;
+
+  /* 阴影 */
+  --shadow-card-hover: 0 14px 32px rgb(0 0 0 / 12%);
+
+  /* 尺寸 */
+  --size-brand-mark: 32px;
+  --size-icon-tile: 48px;
+
+  /* 布局 */
+  --layout-content-width: 960px;
+  --layout-narrow-width: 760px;
+  --layout-card-min-width: 280px;
+  --z-header: 10;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: #181818;
+    --color-background-soft: #222222;
+    --color-background-mute: #282828;
+    --color-border: rgb(84 84 84 / 48%);
+    --color-border-hover: rgb(84 84 84 / 65%);
+    --color-heading: #ffffff;
+    --color-text: #ffffff;
+    --color-text-muted: rgb(235 235 235 / 64%);
+  }
+}
