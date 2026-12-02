@@ -1,49 +1,40 @@
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
-import TheWelcome from './components/TheWelcome.vue'
-import Threejs from './views/threejs/index.vue'
+import { computed } from 'vue'
+import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
+
+const route = useRoute()
+const router = useRouter()
+const isHome = computed(() => route.name === 'home')
+
+const goBack = () => {
+  router.back()
+}
 </script>
 
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="./assets/logo.svg" width="125" height="125" />
+  <div class="app-shell">
+    <header class="app-header">
+      <RouterLink class="ui-brand" to="/">
+        <span class="ui-brand__mark" aria-hidden="true">V</span>
+        <span>Vue Playground</span>
+      </RouterLink>
 
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-    </div>
-  </header>
+      <nav class="app-nav" aria-label="主导航">
+        <RouterLink class="ui-nav-link" to="/">首页</RouterLink>
+        <RouterLink class="ui-nav-link" to="/threejs">Three.js</RouterLink>
+        <RouterLink class="ui-nav-link" to="/about">关于</RouterLink>
+        <button v-if="!isHome" class="ui-button ui-button--ghost" type="button" @click="goBack">
+          ← 返回
+        </button>
+      </nav>
+    </header>
 
-  <main>
-<!--    <TheWelcome />-->
-    <Threejs />
-  </main>
+    <main class="app-main">
+      <RouterView v-slot="{ Component }">
+        <Transition name="fade" mode="out-in">
+          <component :is="Component" />
+        </Transition>
+      </RouterView>
+    </main>
+  </div>
 </template>
-
-<style scoped>
-header {
-  line-height: 1.5;
-}
-
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
-}
-
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
-
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
-}
-</style>

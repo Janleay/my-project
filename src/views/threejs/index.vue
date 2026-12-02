@@ -88,13 +88,5 @@ export default defineComponent({
 </script>
 
 <template>
-  <div ref="container" class="threejs-container"></div>
+  <div ref="container" class="canvas-host"></div>
 </template>
-
-<style scoped>
-.threejs-container {
-  width: 100%;
-  height: 100vh;
-  overflow: hidden;
-}
-</style>
