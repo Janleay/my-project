@@ -284,6 +284,10 @@
   overflow: hidden;
 }
 
+.webgl-canvas {
+  display: block;
+}
+
 .scene-hint {
   position: absolute;
   bottom: var(--space-6);

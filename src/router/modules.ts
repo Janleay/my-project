@@ -67,7 +67,21 @@ export const modules: ModuleItem[] = [
         path: 'glsl',
         description: '使用 GLSL 着色器实现的 3D 效果',
         component: loadPage('../views/threejs/GlslScene.vue'),
-      }
+      },
+      {
+        name: 'threejs-webgl',
+        title: '基础点',
+        path: 'webgl',
+        description: '使用webgl绘制基础点',
+        component: loadPage('../views/threejs/WebGLScene.vue'),
+      },
+      {
+        name: 'threejs-webgl-sample1',
+        title: 'webgl样例1',
+        path: 'webgl-2',
+        description: '使用webgl绘制样例1',
+        component: loadPage('../views/threejs/WebglSceneSample.vue'),
+      },
     ],
   },
   {
