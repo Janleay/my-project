@@ -14,19 +14,24 @@ let program: WebGLProgram | null = null
 // 顶点着色器：gl_Position 用的是裁剪空间坐标，(0,0,0,1) 即屏幕中心。
 // gl_PointSize 只对 gl.POINTS 图元有效，这里画一个 20px 的点。
 const vertexShaderSource = `
+attribute vec2 apos;
+uniform vec2 u_resolution;
 void main() {
-  gl_PointSize = 100.0;
-  gl_Position = vec4(0.0, 0.0, 0.0, 1.0);
+  vec2 zeroToOne = apos / u_resolution;
+  vec2 zeroToTwo = zeroToOne * 2.0;
+  vec2 clipSpace = zeroToTwo - 1.0;
+  gl_Position = vec4(clipSpace * vec2(1, -1), 0, 1);
+  // gl_Position = apos;
 }
 `
 
 // 片元着色器：WebGL 1 需要声明默认精度；这里输出纯红色。
 const fragmentShaderSource = `
-precision lowp float;
+precision mediump float;
+
+uniform vec4 u_color;
 void main() {
-  float r = distance(gl_PointCoord, vec2(0.5, 0.5));
-  if (r > 0.5) discard;
-  gl_FragColor = vec4(1.0, 0.0, 0.0, 1.0);
+  gl_FragColor = u_color;
 }
 `
 
@@ -48,8 +53,25 @@ function compileShader(type: number, source: string): WebGLShader | null {
 
   return shader
 }
+// 创建着色器程序
+function createProgram (gl: WebGLRenderingContext): WebGLProgram | null {
+  if (!vertexShader || !fragmentShader) return null
 
-// 清屏并绘制：点坐标已写在 shader 里，所以不需要顶点缓冲区。
+  const program = gl.createProgram()
+  if (!program) return null
+
+  gl.attachShader(program, vertexShader)
+  gl.attachShader(program, fragmentShader)
+  gl.linkProgram(program)
+
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    console.error('[WebGL] 程序链接失败:', gl.getProgramInfoLog(program))
+    gl.deleteProgram(program)
+    return null
+  }
+
+  return program
+}
 function render() {
   if (!gl || !program || !canvas.value) return
 
@@ -58,7 +80,35 @@ function render() {
   gl.clearColor(0.06, 0.09, 0.15, 1)
   gl.clear(gl.COLOR_BUFFER_BIT)
   gl.useProgram(program)
-  gl.drawArrays(gl.POINTS, 0, 1)
+
+  const positionAttributeLocation = gl.getAttribLocation(program, 'apos')
+  const resolutionUniformLocation = gl.getUniformLocation(program, 'u_resolution')
+  const positionBuffer = gl.createBuffer()
+  gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer)
+  const position = new Float32Array([
+      10, 20,
+      80, 20,
+      10, 30,
+      10, 30,
+      80, 20,
+      80, 30
+  ])
+  gl.bufferData(gl.ARRAY_BUFFER, position, gl.STATIC_DRAW)
+  gl.enableVertexAttribArray(positionAttributeLocation)
+
+  const size = 2
+  const type = gl.FLOAT
+  const normalize = false
+  const stride = 0
+  const offset = 0
+  gl.vertexAttribPointer(positionAttributeLocation, size, type, normalize, stride, offset)
+  gl.uniform2f(resolutionUniformLocation, el.width, el.height)
+
+  // draw
+  const primitiveType = gl.TRIANGLES
+  const first = 0
+  const count = 6
+  gl.drawArrays(primitiveType, first, count)
 }
 
 // CSS 尺寸和 drawing buffer 尺寸不同，乘以 dpr 避免高清屏模糊。
@@ -84,20 +134,8 @@ onMounted(() => {
 
   vertexShader = compileShader(gl.VERTEX_SHADER, vertexShaderSource)
   fragmentShader = compileShader(gl.FRAGMENT_SHADER, fragmentShaderSource)
-  if (!vertexShader || !fragmentShader) return
-
-  program = gl.createProgram()
+  program = createProgram(gl)
   if (!program) return
-
-  gl.attachShader(program, vertexShader)
-  gl.attachShader(program, fragmentShader)
-  gl.linkProgram(program)
-
-  // 链接失败时同样打印日志，避免后续 useProgram 用到无效程序。
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    console.error('[WebGL] 程序链接失败:', gl.getProgramInfoLog(program))
-    return
-  }
 
   window.addEventListener('resize', resize)
   resize()
