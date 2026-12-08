@@ -4,6 +4,7 @@ type RouteComponentField = NonNullable<Extract<RouteRecordRaw, { component: unkn
 
 const pageLoaders = {
   ...import.meta.glob('../views/threejs/*.vue'),
+  ...import.meta.glob('../views/webgl/*.vue'),
   ...import.meta.glob('../views/ModulePlaceholder.vue'),
 }
 
@@ -36,7 +37,7 @@ export const modules: ModuleItem[] = [
   {
     key: 'threejs',
     title: 'Three.js',
-    description: 'WebGL 三维场景实验，包含基础场景、多物体与可交互魔方。',
+    description: 'Threejs 三维场景实验，包含基础场景、多物体与可交互魔方。',
     icon: '3D',
     path: '/threejs',
     links: [
@@ -67,21 +68,37 @@ export const modules: ModuleItem[] = [
         path: 'glsl',
         description: '使用 GLSL 着色器实现的 3D 效果',
         component: loadPage('../views/threejs/GlslScene.vue'),
-      },
+      }
+    ],
+  },
+  {
+    key: 'webgl',
+    title: 'WebGL',
+    description: 'WebGL 三维场景实验',
+    icon: 'CE',
+    path: '/webgl',
+    links: [
       {
-        name: 'threejs-webgl',
+        name: 'webgl',
         title: '基础点',
         path: 'webgl',
         description: '使用webgl绘制基础点',
-        component: loadPage('../views/threejs/WebGLScene.vue'),
+        component: loadPage('../views/webgl/Scene.vue'),
       },
       {
-        name: 'threejs-webgl-sample1',
+        name: 'webgl-sample1',
         title: 'webgl样例1',
-        path: 'webgl-2',
+        path: 'webgl-1',
         description: '使用webgl绘制样例1',
-        component: loadPage('../views/threejs/WebglSceneSample.vue'),
+        component: loadPage('../views/webgl/Sample1.vue'),
       },
+      {
+        name: 'webgl-sample2',
+        title: 'webgl样例2',
+        path: 'webgl-2',
+        description: '使用webgl绘制样例2',
+        component: loadPage('../views/webgl/Sample2.vue')
+      }
     ],
   },
   {
