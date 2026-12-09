@@ -98,6 +98,13 @@ export const modules: ModuleItem[] = [
         path: 'webgl-2',
         description: '使用webgl绘制样例2',
         component: loadPage('../views/webgl/Sample2.vue')
+      },
+      {
+        name: 'webgl-sample3',
+        title: 'webgl样例3',
+        path: 'webgl-3',
+        description: '使用webgl绘制样例3',
+        component: loadPage('../views/webgl/Sample3.vue')
       }
     ],
   },
